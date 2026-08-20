@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Visualizers | Interactive 3D Learning Modules</title>
+  <meta name="description" content="Browser-based 3D simulations for STEM concepts — Orbital Mechanics, Binary Search Trees, Sorting Algorithms, and more." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🌐 STEM Visualizers</h1>
+      <p class="tagline">Interactive 3D Learning Modules for Abstract STEM Concepts</p>
+      <p class="subtitle">Built for competitive exam students. Works offline. No installation needed.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="modules-grid" id="modules">
+      <h2>Choose a Module</h2>
+      <div class="grid">
+        <div class="card active" onclick="loadModule('orbital')">
+          <div class="card-icon">🔴</div>
+          <h3>Orbital Mechanics</h3>
+          <p>Planetary orbits, Kepler's laws, gravitational forces in 3D space</p>
+          <span class="badge live">Live</span>
+        </div>
+        <div class="card active" onclick="loadModule('bst')">
+          <div class="card-icon">🌳</div>
+          <h3>Binary Search Tree</h3>
+          <p>Insert, delete, and traverse a BST with animated 3D nodes</p>
+          <span class="badge live">Live</span>
+        </div>
+        <div class="card coming-soon">
+          <div class="card-icon">📊</div>
+          <h3>Sorting Race</h3>
+          <p>Bubble, Merge, Quick sort racing side by side</p>
+          <span class="badge soon">Coming Soon</span>
+        </div>
+        <div class="card coming-soon">
+          <div class="card-icon">⚡</div>
+          <h3>Electric Fields</h3>
+          <p>Coulomb's law and field line visualization</p>
+          <span class="badge soon">Coming Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo">
+      <div class="demo-header">
+        <h2 id="demo-title">🔴 Orbital Mechanics</h2>
+        <div class="controls" id="controls">
+          <button onclick="resetScene()" class="btn">↺ Reset</button>
+          <label>Speed: <input type="range" id="speed" min="0.1" max="5" step="0.1" value="1" oninput="setSpeed(this.value)" /></label>
+        </div>
+      </div>
+      <canvas id="canvas"></canvas>
+      <p class="hint" id="hint">🖱️ Drag to rotate • Scroll to zoom • Right-click to pan</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by <a href="https://github.com/ManishBhatta7" target="_blank">Manish Bhatta</a> · 
+       <a href="https://github.com/ManishBhatta7/stem-visualizers" target="_blank">View on GitHub</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/orbital.js"></script>
+  <script src="js/bst.js"></script>
+  <script>loadModule('orbital');</script>
+</body>
+</html>
